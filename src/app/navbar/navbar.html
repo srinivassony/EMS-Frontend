@@ -1,15 +1,32 @@
-<div class="flex w-full box-border justify-between 
+<div class="flex w-full box-border justify-between
             gap-x-4 bg-white p-4 shadow-lg
            ">
-
-    <!-- Sidebar Toggle Button -->
-    <button (click)="toggleSidebar.emit()" class="rounded-lg p-2 text-gray-700
+    <div class="flex justify-items-start">
+        <!-- Sidebar Toggle Button -->
+        <button (click)="toggleSidebar.emit()" class="rounded-lg p-2 text-gray-700
                hover:bg-gray-100 cursor-pointer">
-        <fa-icon [icon]="faBars" size="2x"></fa-icon>
-    </button>
+            <fa-icon [icon]="faBars" size="2x"></fa-icon>
+        </button>
+
+        <div class="px-4">
+            <h1 class="text-2xl font-bold">{{titlePage | titlecase}}</h1>
+            <p>{{subTitlePage | titlecase}}<span *ngIf="showName">{{name | titlecase}}</span></p>
+        </div>
+    </div>
 
     <!-- Right Side Items -->
-    <div class="flex justify-end bg-white">
+    <div class="flex justify-end">
+
+        <!-- Notification icon -->
+        <div class="relative">
+            <!-- Dropdown Button -->
+            <button type="button" class="rounded-lg p-2 text-gray-700 hover:bg-gray-100 cursor-pointer">
+                <fa-icon [icon]="faBell" size="2x"></fa-icon>
+            </button>
+
+        </div>
+
+        <!-- Profile icon -->
         <div class="relative" (mouseenter)="dropdownOpen = true" (mouseleave)="dropdownOpen = false">
             <!-- Dropdown Button -->
             <button type="button" class="rounded-lg p-2 text-gray-700 hover:bg-gray-100 cursor-pointer">
@@ -18,27 +35,27 @@
 
             <!-- Dropdown Menu -->
             @if (dropdownOpen) {
-            <div class="absolute right-0 top-full pt-2 w-48 z-50">
+            <div class="absolute right-0 top-full pt-2 z-50" [class.w-48]="profileDropDownWidth"
+                [class.w-70]="!profileDropDownWidth">
 
                 <div class="rounded-lg bg-white shadow-xl border border-gray-200">
-
+                    @for (item of profileList; track $index) {
                     <a href="#" class="block px-4 py-3 hover:bg-gray-100">
-                        My Profile
+                        {{item | titlecase}}
                     </a>
-
-                    <a href="#" class="block px-4 py-3 hover:bg-gray-100">
-                        Settings
-                    </a>
-
-                    <a href="#" class="block px-4 py-3 hover:bg-gray-100">
-                        Logout
-                    </a>
-
+                    } @empty {
+                    <p class="block px-4 py-3 hover:bg-gray-100">There are no list of profiles.</p>
+                    }
                 </div>
             </div>
             }
         </div>
+        <!-- Live Clock -->
+        <div class="relative">
+            <p class="bgcolor text-white rounded-lg p-3">
+                <span class="font-semibold">Time:</span>
+                {{ time() | date:'hh:mm:ss a' }}
+            </p>
+        </div>
     </div>
-
-
 </div>

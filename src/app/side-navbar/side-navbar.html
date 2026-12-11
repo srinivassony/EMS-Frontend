@@ -1,16 +1,17 @@
 <div class="h-screen shrink-0 bgcolor shadow-lg
-           transition-all duration-300 ease-in-out overflow-hidden" [class.w-20]="collapsed" [class.w-64]="!collapsed">
+           transition-all duration-300 ease-in-out overflow-hidden" [class.w-24]="collapsed" [class.w-64]="!collapsed">
 
     <!-- Logo -->
     <div class="flex">
-
+        @if(collapsed){
         <img src="images/logo.png" alt="Company Logo" class="h-25 w-26 rounded-full object-cover">
-
+        } @else {
+        <img src="images/bigLogo.png" alt="Company Logo" class="h-20 w-60 rounded-full object-cover">
+        }
     </div>
 
     <!-- Navigation Links -->
     <ul class="space-y-3 px-3 py-6">
-
         <!-- Dashboard -->
         <li>
             <a class="flex items-center gap-3 rounded-lg textcolor

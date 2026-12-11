@@ -1,25 +1,68 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  EventEmitter,
+  Output,
+  signal,
+  inject,
+  OnInit,
+  DestroyRef
+} from '@angular/core';
+
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 import {
   faBars,
-  faUser,
+  faBell,
   faCircleUser
 } from '@fortawesome/free-solid-svg-icons';
 
+import { interval, startWith } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 @Component({
   selector: 'app-navbar',
-  imports: [FontAwesomeModule],
+  standalone: true,
+  imports: [CommonModule, FontAwesomeModule],
   templateUrl: './navbar.html',
-  styleUrl: './navbar.css',
+  styleUrl: './navbar.css'
 })
-export class Navbar {
+export class Navbar implements OnInit {
+
   faBars = faBars;
   faCircleUser = faCircleUser;
+  faBell = faBell;
 
+  name = 'kuntukulangara srinivas';
 
-  @Output() toggleSidebar = new EventEmitter<void>();
+  showName = this.name.trim().length > 0;
+
+  profileList = ['My Profile', 'Settings', 'Logout'];
+
+  profileDropDownWidth = this.profileList.length > 0;
+
+  titlePage = 'Dashboard';
+  subTitlePage = 'Welcome back, ';
+
+  // Angular Signal
+  time = signal<Date>(new Date());
 
   dropdownOpen = false;
 
+  @Output() toggleSidebar = new EventEmitter<void>();
+
+  private destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+
+    interval(1000)
+      .pipe(
+        startWith(0),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
+        this.time.set(new Date());
+      });
+
+  }
 }
