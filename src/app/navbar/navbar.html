@@ -37,10 +37,10 @@
             @if (dropdownOpen) {
             <div class="absolute right-0 top-full pt-2 z-50" [class.w-48]="profileDropDownWidth"
                 [class.w-70]="!profileDropDownWidth">
-
                 <div class="rounded-lg bg-white shadow-xl border border-gray-200">
                     @for (item of profileList; track $index) {
                     <a href="#" class="block px-4 py-3 hover:bg-gray-100">
+
                         {{item | titlecase}}
                     </a>
                     } @empty {
@@ -54,7 +54,7 @@
         <div class="relative">
             <p class="bgcolor text-white rounded-lg p-3">
                 <span class="font-semibold">Time:</span>
-                {{ time() | date:'hh:mm:ss a' }}
+                {{ time() | timeFormat }}
             </p>
         </div>
     </div>

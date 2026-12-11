@@ -19,11 +19,11 @@ import {
 
 import { interval, startWith } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
+import { TimeFormatPipe } from '../pipes/time-format/time-format-pipe';
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, FontAwesomeModule],
+  imports: [CommonModule, FontAwesomeModule, TimeFormatPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
