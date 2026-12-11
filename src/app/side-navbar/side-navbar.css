@@ -1,0 +1,11 @@
+.bgcolor {
+    background-color: #091d38;
+}
+
+.textcolor {
+    color: white;
+}
+
+.textcolor:hover {
+    background: #1f6ce7;
+}

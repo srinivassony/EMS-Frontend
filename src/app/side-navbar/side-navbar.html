@@ -1,0 +1,44 @@
+<div class="h-screen shrink-0 bgcolor shadow-lg
+           transition-all duration-300 ease-in-out overflow-hidden" [class.w-20]="collapsed" [class.w-64]="!collapsed">
+
+    <!-- Logo -->
+    <div class="flex">
+
+        <img src="images/logo.png" alt="Company Logo" class="h-25 w-26 rounded-full object-cover">
+
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="space-y-3 px-3 py-6">
+
+        <!-- Dashboard -->
+        <li>
+            <a class="flex items-center gap-3 rounded-lg textcolor
+                        cursor-pointer" [class.p-1]="collapsed" [class.p-3]="!collapsed">
+
+                <fa-icon [icon]="faHouse"></fa-icon>
+
+                @if (!collapsed) {
+                <span class="whitespace-nowrap">Dashboard</span>
+                }
+
+            </a>
+        </li>
+
+        <!-- Employee -->
+        <li>
+            <a class="flex items-center gap-3 rounded-lg textcolor
+                        cursor-pointer" [class.p-1]="collapsed" [class.p-3]="!collapsed">
+
+                <fa-icon [icon]="faUsers"></fa-icon>
+
+                @if (!collapsed) {
+                <span class="whitespace-nowrap">Employee</span>
+                }
+
+            </a>
+        </li>
+
+    </ul>
+
+</div>
