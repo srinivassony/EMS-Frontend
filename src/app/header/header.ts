@@ -4,11 +4,13 @@ import { Navbar } from '../navbar/navbar';
 
 @Component({
   selector: 'app-header',
-  imports: [SideNavbar,Navbar],
+  imports: [SideNavbar, Navbar],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
+  // navbarToggle = viewChild(Navbar);
+
   sidebarCollapsed = false;
 
   toggleSidebar() {

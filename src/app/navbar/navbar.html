@@ -8,9 +8,18 @@
             <fa-icon [icon]="faBars" size="2x"></fa-icon>
         </button>
 
+        <!-- <button (click)="funSideNavBarToggle()" class="rounded-lg p-2 text-gray-700
+               hover:bg-gray-100 cursor-pointer">
+            <fa-icon [icon]="faBars" size="2x"></fa-icon>
+        </button> -->
+
         <div class="px-4">
             <h1 class="text-2xl font-bold">{{titlePage | titlecase}}</h1>
-            <p>{{subTitlePage | titlecase}}<span *ngIf="showName">{{name | titlecase}}</span></p>
+            <p>{{subTitlePage | titlecase}}
+                @if(showName){
+                <span>{{name | titlecase}}</span>
+                }
+            </p>
         </div>
     </div>
 

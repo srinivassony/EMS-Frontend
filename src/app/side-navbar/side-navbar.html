@@ -1,5 +1,6 @@
-<div class="h-screen shrink-0 bgcolor shadow-lg
-           transition-all duration-300 ease-in-out overflow-hidden" [class.w-24]="collapsed" [class.w-64]="!collapsed">
+<div class="relative h-screen shrink-0 bgcolor shadow-lg
+            transition-all duration-300 ease-in-out overflow-visible" [class.w-24]="collapsed"
+    [class.w-64]="!collapsed">
 
     <!-- Logo -->
     <div class="flex">
@@ -10,36 +11,77 @@
         }
     </div>
 
+    <hr class="border-t-3 border-white">
     <!-- Navigation Links -->
-    <ul class="space-y-3 px-1 py-2">
-        <!-- Dashboard -->
-        <li>
+    <ul class="space-y-3 px-4 py-5">
+
+        @for (value of links; track value.link) {
+
+        <li class="relative group" (mouseenter)="linkDropDown = value.link" (mouseleave)="linkDropDown = null">
+
             <a class="flex items-center gap-3 rounded-lg textcolor
-                        cursor-pointer" [class.p-1]="collapsed" [class.p-2]="!collapsed">
+              cursor-pointer hover:bg-blue-600 p-2">
 
-                <fa-icon [icon]="faHouse"></fa-icon>
+                <fa-icon [icon]="value.icon"></fa-icon>
 
-                @if (!collapsed) {
-                <span class="whitespace-nowrap">Dashboard</span>
+                @if(!collapsed){
+                <span class="whitespace-nowrap">
+                    {{ value.link | titlecase }}
+                </span>
                 }
-
             </a>
+
+            <!-- Tooltip -->
+            @if (collapsed && !value.subLink) {
+            <span class="absolute left-full top-1/2 -translate-y-1/2 ml-3
+               z-[9999] whitespace-nowrap rounded-md
+               bgcolor text-white text-sm px-3 py-2
+               shadow-lg opacity-0 invisible
+               group-hover:opacity-100
+               group-hover:visible
+               transition-all duration-200 pointer-events-none">
+
+                {{ value.link | titlecase }}
+
+            </span>
+            }
+
+
+            @if (linkDropDown === value.link && value.subLink?.length) {
+
+            <div class="absolute left-full top-0 z-[9999] pl-6 w-66">
+
+                <div class="rounded-lg bgcolor shadow-xl
+                         p-2">
+
+                    @for (sub of value.subLink; track sub.link) {
+                    <a class="block items-center rounded-md px-4 py-3 gap-3
+                             text-white hover:bg-blue-600">
+                        <fa-icon [icon]="sub.icon"></fa-icon>
+
+                        <span class="whitespace-nowrap p-2">
+                            {{ sub.link | titlecase }}
+                        </span>
+                    </a>
+                    }
+
+                </div>
+
+            </div>
+            }
+
         </li>
 
-        <!-- Employee -->
-        <li>
-            <a class="flex items-center gap-3 rounded-lg textcolor
-                        cursor-pointer" [class.p-1]="collapsed" [class.p-3]="!collapsed">
-
-                <fa-icon [icon]="faUsers"></fa-icon>
-
-                @if (!collapsed) {
-                <span class="whitespace-nowrap">Employee</span>
-                }
-
-            </a>
-        </li>
+        }
 
     </ul>
+
+
+    <div class="justify-end">
+        <div class="relative">
+            <app-footer></app-footer>
+
+        </div>
+    </div>
 
 </div>

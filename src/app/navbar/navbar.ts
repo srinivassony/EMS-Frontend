@@ -51,6 +51,12 @@ export class Navbar implements OnInit {
 
   @Output() toggleSidebar = new EventEmitter<void>();
 
+  // sideNavBarToggle: boolean = false;
+
+  // funSideNavBarToggle() {
+  //   this.sideNavBarToggle = !this.sideNavBarToggle;
+  // }
+
   private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
