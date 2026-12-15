@@ -19,8 +19,8 @@
 
         <li class="relative group" (mouseenter)="linkDropDown = value.link" (mouseleave)="linkDropDown = null">
 
-            <a class="flex items-center gap-3 rounded-lg textcolor
-              cursor-pointer hover:bg-blue-600 p-2">
+            <a [routerLink]="value.path" class="flex items-center gap-3 rounded-lg textcolor
+              cursor-pointer hover:bg-blue-600 p-2" (click)="sendLinkData(value)" routerLinkActive="active">
 
                 <fa-icon [icon]="value.icon"></fa-icon>
 
@@ -55,8 +55,8 @@
                          p-2">
 
                     @for (sub of value.subLink; track sub.link) {
-                    <a class="block items-center rounded-md px-4 py-3 gap-3
-                             text-white hover:bg-blue-600">
+                    <a [routerLink]="sub.path" class="block items-center rounded-md px-4 py-3 gap-3
+                             text-white hover:bg-blue-600" (click)="sendLinkData(sub)" routerLinkActive="active">
                         <fa-icon [icon]="sub.icon"></fa-icon>
 
                         <span class="whitespace-nowrap p-2">
@@ -77,11 +77,8 @@
     </ul>
 
 
-    <div class="justify-end">
-        <div class="relative">
-            <app-footer></app-footer>
-
-        </div>
+    <div class="mt-auto shrink-0 p-3">
+        <app-footer [collapsed]="collapsed"></app-footer>
     </div>
 
 </div>

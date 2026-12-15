@@ -9,3 +9,10 @@
 .textcolor:hover {
     background: #1f6ce7;
 }
+
+.active {
+    background: #1f6ce7;
+    padding: 8px;
+    align-items: center;
+    gap: 12px
+}

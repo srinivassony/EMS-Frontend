@@ -1,0 +1,46 @@
+<div class="mt-15 justify-items-center ">
+    <h1 class="text-4xl font-bold">{{title | uppercase}}</h1>
+    <div class="mt-10 flex gap-5 m-4">
+        <input type="text" class="border border-black rounded-md p-2" [value]="inputValue"
+            (input)="inputValue = $event.target.value" />
+
+        <button class="bg-sky-500 hover:bg-sky-700 p-2 rounded-xl cursor-pointer font-bold text-white" type="submit"
+            (click)="submitChanges()">
+            Save Changes
+        </button>
+    </div>
+
+    <div class="mt-12 border-2 border-sky-500 w-full max-w-4xl p-5">
+
+        @for (val of todoList; track $index) {
+        <div class="flex flex-row items-center justify-between gap-4 py-3">
+
+            <!-- Todo Details -->
+            <div class="flex flex-col items-start gap-2">
+
+                <span class="text-2xl font-semibold">
+                    {{ val.value }}
+                </span>
+
+                <span class="border-2 border-amber-300 p-2 rounded-2xl cursor-pointer
+                           hover:bg-sky-600 hover:text-white hover:border-sky-600">
+                    {{ val.time | timeFormat }}
+                </span>
+
+            </div>
+
+            <!-- Full Date -->
+            <span class="flex justify-end-safe gap-4">
+                <button class="cursor-pointer bg-purple-300 p-2 rounded-2xl items-center" type="button"
+                    (click)="deleteTodoList($index)"><fa-icon [icon]="val.icon2"></fa-icon></button>
+            </span>
+
+        </div>
+
+        <hr class="border-gray-300 mt-2">
+        } @empty {
+        <span class="items-center-safe text-3xl font-extrabold">There is no Todo List data !</span>
+        }
+
+    </div>
+</div>

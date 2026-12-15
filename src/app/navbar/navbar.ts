@@ -6,7 +6,8 @@ import {
   signal,
   inject,
   OnInit,
-  DestroyRef
+  DestroyRef,
+  Input
 } from '@angular/core';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
@@ -51,6 +52,7 @@ export class Navbar implements OnInit {
 
   @Output() toggleSidebar = new EventEmitter<void>();
 
+  @Input() selectedLink: any;
   // sideNavBarToggle: boolean = false;
 
   // funSideNavBarToggle() {

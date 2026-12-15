@@ -1,1 +1,13 @@
-<p class="text-white">footer works!</p>
+<div class="flex items-center gap-3 p-3 rounded-lg
+            text-white cursor-pointer">
+
+    <fa-icon [icon]="faCircleUser" size="2x"></fa-icon>
+
+    @if (!collapsed) {
+    <div class="flex flex-col">
+        <span class="font-semibold">Admin</span>
+        <span class="text-xs text-gray-300">Administrator</span>
+    </div>
+    }
+
+</div>

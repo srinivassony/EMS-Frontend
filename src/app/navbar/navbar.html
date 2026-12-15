@@ -12,7 +12,7 @@
                hover:bg-gray-100 cursor-pointer">
             <fa-icon [icon]="faBars" size="2x"></fa-icon>
         </button> -->
-
+        @if(selectedLink === '/dashboard'){
         <div class="px-4">
             <h1 class="text-2xl font-bold">{{titlePage | titlecase}}</h1>
             <p>{{subTitlePage | titlecase}}
@@ -21,6 +21,8 @@
                 }
             </p>
         </div>
+        }
+
     </div>
 
     <!-- Right Side Items -->

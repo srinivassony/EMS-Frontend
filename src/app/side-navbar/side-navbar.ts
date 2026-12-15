@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Footer } from '../footer/footer';
 import {
@@ -9,11 +9,12 @@ import {
   faAddressBook,
   IconDefinition
 } from '@fortawesome/free-solid-svg-icons';
-import { CommonModule } from '@angular/common';
+import { CommonModule, } from '@angular/common';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-side-navbar',
-  imports: [FontAwesomeModule, CommonModule, Footer],
+  imports: [FontAwesomeModule, RouterLink, CommonModule, Footer, RouterLinkActive],
   templateUrl: './side-navbar.html',
   styleUrl: './side-navbar.css',
 })
@@ -22,10 +23,11 @@ export class SideNavbar {
   linkDropDown: string | null = null
   linksDropDownWidth = false
 
-  links: { link: string, icon: IconDefinition, subLink?: { link: string, icon: IconDefinition }[] }[] = [
+  links: { link: string, icon: IconDefinition, path?: string, subLink?: { link: string, icon: IconDefinition, path: string }[] }[] = [
     {
       link: "Dashboard",
-      icon: faHouse
+      icon: faHouse,
+      path: "/dashboard"
     },
     {
       link: "Employee",
@@ -33,11 +35,13 @@ export class SideNavbar {
       subLink: [
         {
           link: 'add employee',
-          icon: faUserPlus
+          icon: faUserPlus,
+          path: "/add/employee"
         },
         {
           link: 'view employee',
-          icon: faUsersBetweenLines
+          icon: faUsersBetweenLines,
+          path: "/view/employee"
         },
       ]
     },
@@ -47,14 +51,22 @@ export class SideNavbar {
       subLink: [
         {
           link: 'add department',
-          icon: faUserPlus
+          icon: faUserPlus,
+          path: "/dashboard"
         },
         {
           link: 'view department',
-          icon: faUsersBetweenLines
+          icon: faUsersBetweenLines,
+          path: "/dashboard"
         },
       ]
     }
   ]
+
+  @Output() linkSelected = new EventEmitter<any>();
+
+  sendLinkData(value: any) {
+    this.linkSelected.emit(value.path);
+  }
 
 }
