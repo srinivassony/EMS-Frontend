@@ -1,1 +1,19 @@
-<p>add-employee works!</p>
+<app-card>
+    <div class="mb-3">
+        <span class="text-2xl font-bold">{{title | titlecase}}</span>
+    </div>
+    <hr class="border-b border-gray-200 mb-3 w-full">
+
+    <div class="mb-3">
+        <span>{{description}}</span>
+    </div>
+
+    <div class="mb-3 font-bold">
+        <span>{{subTitle}}</span>
+    </div>
+
+    <div>
+        <app-employee-form></app-employee-form>
+    </div>
+
+</app-card>

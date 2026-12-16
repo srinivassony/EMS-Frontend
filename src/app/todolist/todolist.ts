@@ -59,9 +59,8 @@ export class Todolist {
 
     const data = localStorage.getItem('todoList');
     const param = data ? JSON.parse(data) : []
-    const finalData = param.slice(0, index)
-
-    this.todoList = finalData.map((todo: any) => ({
+    param.splice(index, 1)
+    this.todoList = param.map((todo: any) => ({
       ...todo,
       time: new Date(todo.time)
     }));
