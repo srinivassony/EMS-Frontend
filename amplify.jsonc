@@ -1,0 +1,12 @@
+{
+  "name": "ems-frontend",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist/demo-1/browser"
+  }
+}
