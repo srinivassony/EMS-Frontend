@@ -1,0 +1,15 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22.12.0
+        - nvm use 22.12.0
+        - npm i
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist/demo-1/browser
+    files:
+      - '**/*'
