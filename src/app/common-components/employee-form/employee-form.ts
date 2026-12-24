@@ -1,21 +1,22 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { EmployeeService } from '../../service/employee-service';
+// import { EmployeeService } from '../../service/employee-service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import {
   faAngleDown
 } from '@fortawesome/free-solid-svg-icons';
-
+import { departments, designations, statuses } from '../../utils/const'
 @Component({
   selector: 'app-employee-form',
   imports: [CommonModule, FontAwesomeModule],
-  providers: [EmployeeService],
+  // providers: [EmployeeService],
   templateUrl: './employee-form.html',
   styleUrl: './employee-form.css',
 })
+
 export class EmployeeForm {
 
-  private employeeService = inject(EmployeeService);
+  // private employeeService = inject(EmployeeService);
 
   faAngleDown = faAngleDown
 
@@ -33,12 +34,12 @@ export class EmployeeForm {
     {
       label: "Department",
       type: "select",
-      list: this.employeeService.departments,
+      list: departments,
     },
     {
       label: "Designation",
       type: "select",
-      list: this.employeeService.designations
+      list: designations
     },
     {
       label: "Joining Date",
@@ -47,7 +48,7 @@ export class EmployeeForm {
     {
       label: "Status",
       type: "select",
-      list: this.employeeService.statuses
+      list: statuses
     }
   ]
 }

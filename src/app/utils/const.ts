@@ -1,10 +1,4 @@
-import { Injectable } from '@angular/core';
-
-@Injectable({
-  providedIn: 'root',
-})
-export class EmployeeService {
-  departments: string[] = [
+export const departments: string[] = [
     'Engineering',
     'Product',
     'Quality Assurance (QA)',
@@ -16,9 +10,9 @@ export class EmployeeService {
     'Information Technology (IT)',
     'Customer Support',
     'Administration'
-  ];
+];
 
-  designations: string[] = [
+export const designations: string[] = [
     'Software Engineer',
     'Senior Software Engineer',
     'Technical Lead',
@@ -32,13 +26,12 @@ export class EmployeeService {
     'Business Analyst',
     'Product Manager',
     'UI/UX Designer'
-  ];
+];
 
-  statuses: string[] = [
+export const statuses: string[] = [
     'Active',
     'Inactive',
     'On Leave',
     'Probation',
     'Notice Period'
-  ];
-}
+];

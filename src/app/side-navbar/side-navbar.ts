@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject } from '@angular/core';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { Footer } from '../footer/footer';
 import {
@@ -10,7 +10,7 @@ import {
   IconDefinition
 } from '@fortawesome/free-solid-svg-icons';
 import { CommonModule, } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink, RouterLinkActive, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-side-navbar',
@@ -22,51 +22,41 @@ export class SideNavbar {
   @Input() collapsed = false;
   linkDropDown: string | null = null
   linksDropDownWidth = false
+  route = inject(ActivatedRoute)
+  role: string = ''
 
-  links: { link: string, icon: IconDefinition, path?: string, subLink?: { link: string, icon: IconDefinition, path: string }[] }[] = [
-    {
-      link: "Dashboard",
-      icon: faHouse,
-      path: "/dashboard"
-    },
-    {
-      link: "Employee",
-      icon: faUsers,
-      subLink: [
-        {
-          link: 'add employee',
-          icon: faUserPlus,
-          path: "/add/employee"
-        },
-        {
-          link: 'view employee',
-          icon: faUsersBetweenLines,
-          path: "/view/employee"
-        },
-      ]
-    },
-    {
-      link: "Department",
-      icon: faAddressBook,
-      subLink: [
-        {
-          link: 'add department',
-          icon: faUserPlus,
-          path: "/dashboard"
-        },
-        {
-          link: 'view department',
-          icon: faUsersBetweenLines,
-          path: "/dashboard"
-        },
-      ]
-    }
-  ]
+  ngOnInit(): void {
+    this.role = this.route.snapshot.paramMap.get('role') ?? ''
+  }
 
-  @Output() linkSelected = new EventEmitter<any>();
+  get links(): { link: string, icon: IconDefinition, path?: string, subLink?: { link: string, icon: IconDefinition, path: string }[] }[] {
+    const basePath = `/${this.role}`;
 
-  sendLinkData(value: any) {
-    this.linkSelected.emit(value.path);
+    return [
+      {
+        link: 'Dashboard',
+        icon: faHouse,
+        path: `${basePath}/dashboard`
+      },
+      {
+        link: 'Employee',
+        icon: faUsers,
+        subLink: [
+          ...(this.role === 'admin' || this.role === 'hr'
+            ? [{
+              link: 'Add Employee',
+              icon: faUserPlus,
+              path: `${basePath}/add/employee`
+            }]
+            : []),
+          {
+            link: 'View Employee',
+            icon: faUsersBetweenLines,
+            path: `${basePath}/view/employee`
+          }
+        ]
+      }
+    ]
   }
 
 }

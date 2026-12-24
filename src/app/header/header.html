@@ -2,10 +2,9 @@
 
     <!-- <app-side-navbar class="shrink-0" [collapsed]="navbarToggle()?.sideNavBarToggle ?? false"></app-side-navbar> -->
 
-    <app-side-navbar class="shrink-0" [collapsed]="sidebarCollapsed"
-        (linkSelected)="receiveLinkData($event)"></app-side-navbar>
+    <app-side-navbar class="shrink-0" [collapsed]="sidebarCollapsed"></app-side-navbar>
     <div class="flex min-w-0 flex-1 flex-col">
-        <app-navbar (toggleSidebar)="toggleSidebar()" [selectedLink]="selectedLink"></app-navbar>
+        <app-navbar (toggleSidebar)="toggleSidebar()"></app-navbar>
 
         <!-- <app-navbar></app-navbar> -->
 

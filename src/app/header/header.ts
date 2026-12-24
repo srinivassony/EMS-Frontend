@@ -17,10 +17,4 @@ export class Header {
   toggleSidebar() {
     this.sidebarCollapsed = !this.sidebarCollapsed;
   }
-
-  selectedLink: string = '/dashboard';
-
-  receiveLinkData(data: any) {
-    this.selectedLink = data;
-  }
 }

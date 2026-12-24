@@ -1,0 +1,12 @@
+.textcolor {
+    color: #1e61de;
+}
+
+.portal-container {
+    background-image: url('/images/backgroundImage.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
